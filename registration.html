@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration Form</title>
+<style>
+body{
+font-family:Arial;
+background-color:#e8f0fe;
+}
+.container{
+width:350px;
+margin:50px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+h2{
+text-align:center;
+color:blue;
+}
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+box-sizing:border-box;
+}
+button{
+width:100%;
+padding:10px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+button:hover{
+background:darkgreen;
+}
+#message{
+text-align:center;
+color:green;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Event Registration</h2>
+<form id="registration Form">
+<input type="text"
+id="name"
+placeholder="Enter Your Name"
+required>
+<input type="email"
+id="email"
+placeholder="Enter Your Email"
+required>
+<input type="tel" id="phone" placeholder="Enter Your Phone Number" pattern="[0-9]{10}" required>
+<select id="event" required>
+<option value="">Select Event</option>
+<option value="DevOps Workshop">
+DevOps Workshop
+</option>
+<option value="Cloud Compution">
+Cloud Compution
+</option>
+<option value="AI Workshhop">
+AI Workshop
+</option>
+</select>
+<button type="submit">
+Register Now
+</button>
+</form>
+<p id="message"></p>
+</div>
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit",function(event){
+event.preventDefaullt();
+let name=document.getElementById("name").value;
+le email=document.getElementById("email").value;
+let eventName=document.getElementById("event").value;
+document.getElementById("event").value;
+document.getElementById("message").innerHTML=
+"Registration Successful!<br>"+
+"Welcome"+name+"<br>"+
+"Email:"+email+"<br>"+
+"Event:"+eventName;
+this.reset();
+});
+</script>
